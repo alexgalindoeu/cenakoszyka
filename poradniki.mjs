@@ -7,7 +7,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { markdownAHtml, parsearFrontmatter, slugify } from './markdown.mjs'
 import { crearBloques, fechaPl } from './poradniki-bloques.mjs'
-import { BASE_URL, urlAbsoluta, NOMBRE, IMAGEN_OG } from './seo.mjs'
+import { BASE_URL, urlAbsoluta, NOMBRE, IMAGEN_OG, IMAGEN_COMPARTIR } from './seo.mjs'
 
 // ───────── Configuración editable ─────────
 export const CATEGORIAS = [
@@ -250,7 +250,7 @@ export function construirSeccion(opciones) {
     const conIndice = a.indice ?? (a.titulos.filter(t => t.nivel === 2).length >= 3 && a.palabras >= PALABRAS_INDICE)
     const refs = [...[...a.usos.productos].map(catalogo.producto), ...a.categorias.map(catalogo.categoria), ...[...a.usos.cadenas].map(catalogo.cadena)]
     const rel = relacionados(a)
-    const imagenAbs = a.imagen ? `${BASE_URL}${RUTA_SECCION}img/${a.imagen}` : BASE_URL + IMAGEN_OG
+    const imagenAbs = a.imagen ? `${BASE_URL}${RUTA_SECCION}img/${a.imagen}` : BASE_URL + IMAGEN_COMPARTIR
     const articuloLd = { '@context': 'https://schema.org', '@type': c.noticia ? 'NewsArticle' : 'Article', headline: a.titulo.slice(0, 110), description: a.resumen,
       datePublished: a.fecha, dateModified: a.modificado, inLanguage: 'pl', image: [imagenAbs], articleSection: c.nombre, wordCount: a.palabras,
       ...(a.etiquetas.length ? { keywords: a.etiquetas.map(t => t.nombre).join(', ') } : {}),
