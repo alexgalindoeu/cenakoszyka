@@ -315,6 +315,8 @@ footer.site{background:var(--green);color:#e9efe8;padding:0;margin-top:48px;bord
 footer.site .wrap{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:32px;padding:44px 0 30px}
 footer.site a{color:#fffef9}
 footer.site a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+/* Enlaces dentro de texto: subrayados, no solo por color (accesibilidad, PageSpeed «link-in-text-block») */
+footer.site p a,.cc-p a{text-decoration:underline;text-underline-offset:3px}
 footer.site .site-brand a{display:flex;align-items:center;gap:10px;font:755 21px Archivo,sans-serif;font-stretch:117%;letter-spacing:-.04em}
 footer.site .site-brand img{background:#faf8ef;border-radius:8px;padding:3px}
 footer.site .site-brand p{color:#c9d8cf;line-height:1.5;max-width:30ch;margin:14px 0 0}
@@ -502,7 +504,7 @@ body.menu-open #menu span::after{transform:translateY(-6px) rotate(-45deg)}
 }
 @media(max-width:600px){
  body>header .wrap{height:58px;gap:8px}
- #zone span{display:none}#zone{padding:9px}
+ #zone span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#zone{padding:9px}
  .line{flex-wrap:wrap}#views{order:3;width:100%;margin:6px 0 0;overflow-x:auto}
 }
 #views{scrollbar-width:none}#views::-webkit-scrollbar{display:none}
@@ -531,7 +533,7 @@ html body>header #bag b{color:#fff;background:none;padding:0 0 0 9px;border-left
  html body>header .wrap{height:58px;gap:8px}
  html body>header #brand{font-size:19px}
  html body>header #brand svg,html body>header #brand img{width:25px;height:25px}
- html body>header #zone span{display:none}
+ html body>header #zone span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  html body>header #zone{padding:0 9px}
 }
 html body>header .wrap{width:min(1176px,92%)!important;height:64px!important;padding:0!important}
