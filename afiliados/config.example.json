@@ -1,0 +1,25 @@
+{
+  "activo": false,
+  "tienda": "amazon.pl",
+  "tag": "TU-TAG-21",
+  "productos": [
+    {
+      "asin": "B000000000",
+      "nombre": "Przykładowa patelnia (dane zastępcze)",
+      "categoria": "garnki-i-patelnie",
+      "nota": "Przykład: patelnia do smażenia. Zastąp własnym opisem."
+    },
+    {
+      "asin": "B000000001",
+      "nombre": "Przykładowy nóż szefa (dane zastępcze)",
+      "categoria": "noze-i-deski",
+      "nota": "Przykład: nóż kuchenny. Zastąp własnym opisem."
+    },
+    {
+      "asin": "B000000002",
+      "nombre": "Przykładowy pojemnik na żywność (dane zastępcze)",
+      "categoria": "przechowywanie",
+      "nota": "Przykład: pojemnik szklany z pokrywką."
+    }
+  ]
+}

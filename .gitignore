@@ -1,0 +1,23 @@
+.listas/
+fr.json
+pl.json
+
+dist/
+*.json
+.listas/
+
+# Precios leídos de las cadenas: solo en local, nunca en el repositorio
+lector/datos/
+*.log
+!ilustraciones/mapa.json
+!katalog/katalog.json
+!katalog/off.json
+!zonas/
+!zonas/zonas.json
+.claude/
+# Afiliados de Amazon: la configuración se versiona (la etiqueta y los ASIN son públicos en cada enlace).
+!afiliados/config.json
+!afiliados/config.example.json
+# Registro de rutas publicadas (URLs estables) y variantes fijas por tipo: se versionan
+!katalog/rutas.json
+!lector/variantes-fijas.json

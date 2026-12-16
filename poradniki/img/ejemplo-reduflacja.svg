@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="Dwie paczki w tej samej cenie: 500 g i 450 g">
+<rect width="640" height="260" fill="#faf8ef"/>
+<g fill="#103e35"><rect x="110" y="50" width="150" height="150" rx="8" opacity=".15"/><rect x="110" y="50" width="150" height="150" rx="8" fill="none" stroke="#103e35" stroke-width="3"/>
+<rect x="380" y="70" width="150" height="130" rx="8" fill="#ffe59c" stroke="#103e35" stroke-width="3"/></g>
+<g font-family="Arial,sans-serif" fill="#103e35" text-anchor="middle"><text x="185" y="132" font-size="30" font-weight="700">500 g</text><text x="455" y="142" font-size="30" font-weight="700">450 g</text>
+<text x="185" y="228" font-size="20">10,00 zł</text><text x="455" y="228" font-size="20">10,00 zł</text><text x="320" y="132" font-size="36">→</text></g>
+</svg>

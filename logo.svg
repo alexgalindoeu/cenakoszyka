@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cena Koszyka – Koszyk z metką">
+  <title>Cena Koszyka – Koszyk z metką</title>
+  <path d="M17 31V27a15 15 0 0 1 30 0v4" fill="none" stroke="#103e35" stroke-width="5.5"/>
+  <path fill="#103e35" fill-rule="evenodd" d="M8 27h48a2.5 2.5 0 0 1 2.4 3.2L52.6 53a5 5 0 0 1-4.8 4H16.2a5 5 0 0 1-4.8-4L5.6 30.2A2.5 2.5 0 0 1 8 27Zm10 9.5v11a2 2 0 0 0 4 0v-11a2 2 0 0 0-4 0Zm9.5 0v11a2 2 0 0 0 4 0v-11a2 2 0 0 0-4 0Z"/>
+  <path fill="#faf8ef" transform="rotate(-14 44 43)" stroke="#faf8ef" stroke-width="7" stroke-linejoin="round" d="M37 37.5 44 31l7 6.5V53H37Z"/>
+  <path fill="#ffca3b" transform="rotate(-14 44 43)" fill-rule="evenodd" stroke="#ffca3b" stroke-width="2" stroke-linejoin="round" d="M37 37.5 44 31l7 6.5V53H37Zm7 1.5a2.4 2.4 0 1 0 0-.01Z"/>
+</svg>

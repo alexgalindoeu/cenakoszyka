@@ -1,0 +1,248 @@
+{
+ "_comentario": "Afiliados de Amazon (polecane/). Solo menaje. «imagen» (opcional): URL de SiteStripe → Obraz (m.media-amazon.com). Los de «pendientes» no se publican.",
+ "activo": true,
+ "tienda": "amazon.pl",
+ "tag": "cenakoszyka01-21",
+ "productos": [
+  {
+   "asin": "B0FMRK8KC2",
+   "nombre": "Garnek z pokrywką",
+   "categoria": "garnki-i-patelnie",
+   "nota": "Pojemny garnek na zupy, gulasze i gotowanie na kilka dni naraz.",
+   "imagen": "https://m.media-amazon.com/images/I/61-M-nYcT0L._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B084L99RZV",
+   "nombre": "Garnek ze stali nierdzewnej 5 l",
+   "categoria": "garnki-i-patelnie",
+   "nota": "Pojemny garnek na zupy i gotowanie na kilka dni naraz.",
+   "imagen": "https://m.media-amazon.com/images/I/71vGF9RjugL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0FNVZ6WXQ",
+   "nombre": "Zestaw noży kuchennych",
+   "categoria": "noze-i-deski",
+   "nota": "Komplet noży ze stali nierdzewnej do warzyw, mięsa i pieczywa.",
+   "imagen": "https://m.media-amazon.com/images/I/919HPP8FicL._AC_SL500_.jpg",
+   "destacado": true
+  },
+  {
+   "asin": "B07XDMC4Z8",
+   "nombre": "Zestaw desek do krojenia",
+   "categoria": "noze-i-deski",
+   "nota": "Osobne kolorowe deski na mięso, ryby i warzywa – higiena w kuchni.",
+   "imagen": "https://m.media-amazon.com/images/I/81DBUpx83rL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0GX7GP71M",
+   "nombre": "Pojemniki szklane na żywność",
+   "categoria": "przechowywanie",
+   "nota": "Gotowanie na zapas i przechowywanie resztek zamiast ich wyrzucania.",
+   "imagen": "https://m.media-amazon.com/images/I/81mbJjy777L._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B086VVWJ6K",
+   "nombre": "Zgrzewarka próżniowa",
+   "categoria": "przechowywanie",
+   "nota": "Mięso i sery kupione w promocji dłużej zachowują świeżość.",
+   "imagen": "https://m.media-amazon.com/images/I/71Rq7L2064L._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0BNN57KHC",
+   "nombre": "Worki do zgrzewarki próżniowej",
+   "categoria": "przechowywanie",
+   "nota": "Zapas worków do zgrzewarki – do lodówki i zamrażarki.",
+   "imagen": "https://m.media-amazon.com/images/I/91GtNVlyqGL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0F3CTF66V",
+   "nombre": "Pojemniki na produkty sypkie",
+   "categoria": "przechowywanie",
+   "nota": "Porządek w spiżarni na makaron, ryż i kaszę kupione na zapas.",
+   "imagen": "https://m.media-amazon.com/images/I/71Z7ya3UqWL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0CQMDMSGL",
+   "nombre": "Frytkownica beztłuszczowa (Air Fryer)",
+   "categoria": "male-agd",
+   "nota": "Szybkie pieczenie bez nagrzewania piekarnika i z małą ilością tłuszczu.",
+   "imagen": "https://m.media-amazon.com/images/I/5181vPWQuLL._AC_SL500_.jpg",
+   "destacado": true
+  },
+  {
+   "asin": "B093T7F1YP",
+   "nombre": "Wypiekacz do chleba",
+   "categoria": "male-agd",
+   "nota": "Domowy chleb często wychodzi taniej niż ze sklepu.",
+   "imagen": "https://m.media-amazon.com/images/I/71ii3WZjzmL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B07J66B2ND",
+   "nombre": "Blender ręczny",
+   "categoria": "male-agd",
+   "nota": "Zupy krem, sosy i koktajle w kilka sekund.",
+   "imagen": "https://m.media-amazon.com/images/I/718ZmRqAJyL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0CTKLVC77",
+   "nombre": "Blender kielichowy",
+   "categoria": "male-agd",
+   "nota": "Koktajle, pasty i mielenie – bez kupowania gotowych.",
+   "imagen": "https://m.media-amazon.com/images/I/71FuB8QRBdL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B07B4VDRWM",
+   "nombre": "Waga kuchenna elektroniczna",
+   "categoria": "male-agd",
+   "nota": "Dokładne porcje i mniej marnowania składników.",
+   "imagen": "https://m.media-amazon.com/images/I/91Img1da8GS._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B000UO7GGC",
+   "nombre": "Forma do pieczenia",
+   "categoria": "pieczenie",
+   "nota": "Szklana forma do ciast i zapiekanek, która posłuży latami.",
+   "imagen": "https://m.media-amazon.com/images/I/61SN8n819+L._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0H1X29553",
+   "nombre": "Mata silikonowa do pieczenia",
+   "categoria": "pieczenie",
+   "nota": "Wielorazowa – zastępuje papier do pieczenia.",
+   "imagen": "https://m.media-amazon.com/images/I/71N2IaZG7cL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B098K5QWLY",
+   "nombre": "Torby na zakupy wielorazowe",
+   "categoria": "akcesoria",
+   "nota": "Bez kupowania toreb przy każdej kasie.",
+   "imagen": "https://m.media-amazon.com/images/I/71jp4HSyEDL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B07WRD17ND",
+   "nombre": "Wózek na zakupy",
+   "categoria": "akcesoria",
+   "nota": "Większe zakupy w promocji bez dźwigania; z kieszenią izolowaną.",
+   "imagen": "https://m.media-amazon.com/images/I/91UDB1aY0nL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0BBM44TMZ",
+   "nombre": "Organizery do lodówki",
+   "categoria": "akcesoria",
+   "nota": "Widać, co jest w lodówce – mniej wyrzuconego jedzenia.",
+   "imagen": "https://m.media-amazon.com/images/I/811ASeana0L._AC_SL500_.jpg",
+   "destacado": true
+  },
+  {
+   "asin": "B07J6JLW11",
+   "nombre": "Młynek do kawy Bosch",
+   "categoria": "male-agd",
+   "nota": "Kawa ziarnista mielona tuż przed parzeniem: taniej niż mielona, a smak lepszy.",
+   "imagen": "https://m.media-amazon.com/images/I/41S1BFFJKlL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0BSXFVB6M",
+   "nombre": "Dzbanek filtrujący Brita Marella XL 3,5 l",
+   "categoria": "akcesoria",
+   "nota": "Woda z kranu zamiast butelkowanej: mniej dźwigania i mniej wydatków.",
+   "imagen": "https://m.media-amazon.com/images/I/71meYz1-0-L._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0GJTLWN1B",
+   "nombre": "Jogurtownica Severin",
+   "categoria": "male-agd",
+   "nota": "Domowy jogurt naturalny z mleka: kilka słoiczków za cenę jednego kubka.",
+   "imagen": "https://m.media-amazon.com/images/I/71Pi7DIrmwL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B09TCKJWHB",
+   "nombre": "Saturator SodaStream Terra",
+   "categoria": "male-agd",
+   "nota": "Woda gazowana w domu, bez kupowania butelek.",
+   "imagen": "https://m.media-amazon.com/images/I/61jEKkvzMtL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B00B3VJQEG",
+   "nombre": "Rozdrabniacz Bosch MMR08R2",
+   "categoria": "male-agd",
+   "nota": "Szybko posieka warzywa, zioła i orzechy na pasty, sosy i surówki.",
+   "imagen": "https://m.media-amazon.com/images/I/71F4990iMrL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B08V91DXWB",
+   "nombre": "Termos stalowy 500 ml z kubkami",
+   "categoria": "akcesoria",
+   "nota": "Kawa i herbata z domu zamiast z kawiarni na mieście.",
+   "imagen": "https://m.media-amazon.com/images/I/61PbYlKxO9S._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0GY47M673",
+   "nombre": "Słoiki na przetwory z zakrętkami",
+   "categoria": "przechowywanie",
+   "nota": "Domowe dżemy, sosy i przetwory z sezonowych owoców i warzyw.",
+   "imagen": "https://m.media-amazon.com/images/I/514-OVFlAaL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0H7VPKK29",
+   "nombre": "Słoik do kiszenia z zamkiem wodnym",
+   "categoria": "przechowywanie",
+   "nota": "Ogórki i kapusta kiszone w domu, bez pleśni i zapachu.",
+   "imagen": "https://m.media-amazon.com/images/I/71D-Yka+z1L._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0FN4CRLRC",
+   "nombre": "Podwójny dozownik do płatków i musli",
+   "categoria": "przechowywanie",
+   "nota": "Płatki z dużych opakowań dłużej chrupiące, porcje bez rozsypywania.",
+   "imagen": "https://m.media-amazon.com/images/I/71FPft2nB8L._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0G4RK5VWC",
+   "nombre": "Hermetyczny pojemnik na karmę",
+   "categoria": "przechowywanie",
+   "nota": "Karma z dużego worka dłużej świeża, a duży worek wychodzi taniej.",
+   "imagen": "https://m.media-amazon.com/images/I/81at6Iz-TFL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0BY39M8GY",
+   "nombre": "Butelka filtrująca LifeStraw Go",
+   "categoria": "akcesoria",
+   "nota": "Woda z kranu w drodze, bez kupowania butelek.",
+   "imagen": "https://m.media-amazon.com/images/I/61ukI6KCbDL._AC_SL500_.jpg"
+  },
+  {
+   "asin": "B0H8X7KMNZ",
+   "nombre": "Silikonowe foremki do lodu z pokrywką",
+   "categoria": "przechowywanie",
+   "nota": "Kostki lodu i zamrożone porcje ziół czy sosów.",
+   "imagen": "https://m.media-amazon.com/images/I/71QFQEY01jL._AC_SL500_.jpg"
+  }
+ ],
+ "pendientes": [
+  {
+   "nombre": "Patelnia żeliwna",
+   "categoria": "garnki-i-patelnie",
+   "busqueda": "patelnia żeliwna 28 cm"
+  },
+  {
+   "nombre": "Szybkowar",
+   "categoria": "garnki-i-patelnie",
+   "busqueda": "szybkowar 6 l indukcja"
+  },
+  {
+   "nombre": "Ostrzałka do noży",
+   "categoria": "noze-i-deski",
+   "busqueda": "ostrzałka do noży"
+  },
+  {
+   "nombre": "Woreczki silikonowe wielorazowe",
+   "categoria": "przechowywanie",
+   "busqueda": "woreczki silikonowe wielorazowe na żywność"
+  },
+  {
+   "nombre": "Zestaw miarek kuchennych",
+   "categoria": "pieczenie",
+   "busqueda": "zestaw miarek kuchennych"
+  }
+ ]
+}

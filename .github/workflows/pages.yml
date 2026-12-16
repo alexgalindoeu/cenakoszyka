@@ -1,0 +1,63 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Lo llama semanal.yml: los commits hechos con GITHUB_TOKEN no disparan el «push» de arriba.
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit a publicar (si se omite, el de quien llama)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    # Solo en el repositorio público: el privado no tiene Pages y gastaría minutos.
+    if: ${{ github.repository == 'alexgalindoeu/cenakoszyka' }}
+    runs-on: ubuntu-latest
+    # La build genera ~56 000 páginas: el heap por defecto (~2 GB) se queda corto.
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Pruebas
+        run: node test-poradniki.mjs && node test-pages.mjs && node test-search.mjs
+      - name: Generar páginas
+        run: node build.mjs && touch dist/.nojekyll
+      # Prueba nueva (auditoría 2), aún sin revisar en local: avisa pero no bloquea la publicación hasta que se valide.
+      # No se copia al repositorio público, así que allí este paso se salta.
+      - name: Comprobar lo generado (dist)
+        if: ${{ hashFiles('test-dist.mjs') != '' }}
+        continue-on-error: true
+        run: node test-dist.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    # La build genera ~56 000 páginas: el heap por defecto (~2 GB) se queda corto.
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4
