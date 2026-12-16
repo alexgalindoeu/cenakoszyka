@@ -11,6 +11,7 @@ const NBSP = '\u00a0'
 import { PROMO_PROPIA, PRODUKTOW_KATALOGU } from './sections-data.mjs'
 import { bloquePortada } from './afiliados.mjs'
 import { indiceBuscador } from './buscador.mjs'
+import { BASE_URL } from './seo.mjs'
 const BASICOS = ['mleko-1-5', 'jaja', 'maslo', 'cukier', 'maka-pszenna', 'banany', 'chleb-tostowy', 'ryz-basmati']
 const FOTO_PEQUENA = ['w_360,h_360', 'w_240,h_240']
 
@@ -122,8 +123,14 @@ export function contenidoPortada() {
   const cats = CATS_PORTADA.map(s => todas.find(x => x.c.s === s)).filter(Boolean)
   const title = 'Cena Koszyka – porównywarka cen w supermarketach'
   const description = `Porównaj ceny w ${nSieci} sieciach sklepów, m.in. ${D.cadenas.map(c => c.n).slice(0, 4).join(', ')}. Wyszukaj produkt i zobacz, gdzie jest najtaniej.`
-  const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Cena Koszyka', inLanguage: 'pl',
-    potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: 'szukaj/?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } }
+  // WebSite + Organization (GEO: quién publica la web y cómo buscar en ella). URLs absolutas, como pide schema.org.
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Organization', '@id': BASE_URL + '#organizacja', name: 'Cena Koszyka', url: BASE_URL,
+      logo: { '@type': 'ImageObject', url: BASE_URL + 'iconos/icono-512.png', width: 512, height: 512 },
+      email: 'kontakt@cenakoszyka.pl', description },
+    { '@type': 'WebSite', '@id': BASE_URL + '#strona', name: 'Cena Koszyka', url: BASE_URL, inLanguage: 'pl',
+      publisher: { '@id': BASE_URL + '#organizacja' },
+      potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: BASE_URL + 'szukaj/?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } }] }
   const head = `<script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script><script defer src="portada.js"></script><script defer src="lista.js"></script>`
   const promo = promociones()
   const marc = marcas()

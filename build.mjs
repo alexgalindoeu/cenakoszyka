@@ -79,7 +79,10 @@ for(const [country,repo] of [[1,'cenakoszyka']]){
  }
  await writeFile(folder+'/sitemap.xml',sitemapIndex(ficherosSitemap,fecha))
  await writeFile(folder+'/robots.txt',robotsTxt())
- await writeFile(folder+'/llms.txt',llmsTxt({fecha,nSieci:KATALOG?.cadenas.length||0,nProductos:KATALOG?.productos.length||0}))
+ // llms.txt enumera las páginas más citables: precio de cada producto básico (ceny/) y artículos publicados (poradniki/).
+ const tituloDe=p=>((todas.get(p)||'').match(/<title>([^<]*)<\/title>/)?.[1]||'').replace(/ \| Cena Koszyka$/,'').replaceAll('&amp;','&').replaceAll('&quot;','"')
+ const paraLlms=pre=>indexables.filter(p=>p.startsWith(pre)&&p!==pre).sort().map(p=>[p,tituloDe(p)]).filter(([,t])=>t)
+ await writeFile(folder+'/llms.txt',llmsTxt({fecha,nSieci:KATALOG?.cadenas.length||0,nProductos:KATALOG?.productos.length||0,ceny:paraLlms('ceny/').filter(([p])=>/Najtaniej/.test(todas.get(p))),poradniki:paraLlms('poradniki/')}))
  await writeFile(folder+'/manifest.webmanifest',manifest())
  await writeFile(folder+'/404.html',version(pagina404()))
  // Clave de IndexNow (opcional): un <32 hex>.txt en la raíz del proyecto cuyo contenido es su propio nombre.

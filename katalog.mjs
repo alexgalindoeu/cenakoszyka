@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import catalog from './data.js'
 import { lokal, WKROTCE, PRODUKTOW_KATALOGU } from './sections-data.mjs'
 import { bloqueCocina } from './afiliados.mjs'
+import { BASE_URL } from './seo.mjs'
 import { calcularRutas, leerRegistro, redirecciones as calcularRedirecciones } from './lector/rutas.mjs'
 const { brandIcon } = catalog
 
@@ -189,7 +190,10 @@ function strony() {
     const wSub = c.subs.map((s, j) => lista.filter(p => p[3] === j))
     const top = lista.filter(p => Object.keys(p[5]).length > 1 && !p[10]).sort(porzadek).slice(0, 25)
     out.push({ path: `produkty/${c.s}/`, title: `${c.n}: ceny w supermarketach`, section: 'produkty', realne: true, crumbs: [['Katalog', 'produkty/']],
-      description: `${c.n}: ${liczba(lista.length, 'produkt', 'produkty', 'produktów')} z cenami w supermarketach.`, head: skrypty(home),
+      description: `${c.n}: ${liczba(lista.length, 'produkt', 'produkty', 'produktów')} z cenami w supermarketach.`,
+      // ItemList de las subcategorías (GEO): qué cubre la categoría, con enlaces absolutos.
+      head: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: c.n,
+        numberOfItems: c.subs.length, itemListElement: c.subs.map((s, j) => ({ '@type': 'ListItem', position: j + 1, name: s.n, url: `${BASE_URL}produkty/${c.s}/${s.s}/` })) }).replace(/</g, '\\u003c')}</script>` + skrypty(home),
       html: `<h1 class="kt-h1">${ikona(home, c.s, 40)}${esc(c.n)}</h1>${tiraLogos(home)}<p class="lede">${liczba(lista.length, 'produkt', 'produkty', 'produktów')} w ${liczba(c.subs.length, 'podkategorii', 'podkategoriach', 'podkategoriach')}.</p>
       <div class="kt-subs">${c.subs.map((s, j) => `<a href="${home}produkty/${c.s}/${s.s}/"><span>${esc(s.n)}</span><small>${wSub[j].length}</small></a>`).join('')}</div>
       ${top.length ? `<h2>W kilku sieciach naraz</h2>${tabela(top, home)}` : ''}${zrodla(home)}` })

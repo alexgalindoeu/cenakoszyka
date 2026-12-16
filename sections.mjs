@@ -5,6 +5,7 @@
 import catalog from './data.js'
 import { CHAINS, TRADING_SUNDAYS, BASICS, lokal, WKROTCE } from './sections-data.mjs'
 import { imgIlustracion } from './ilustraciones.mjs'
+import { BASE_URL } from './seo.mjs'
 import { katalogPages, KATALOG_COUNT, tiraLogos, CANDADO, KATALOG, RUTA, JEDN, miniatura, odznaka } from './katalog.mjs'
 const { products, storePath, brandIcon } = catalog
 
@@ -206,7 +207,10 @@ function pricePages() {
   {
     const home = '../'
     const resumen = resumenSieci(conDatos.map(x => x.p))
-    pages.push({ path: 'ceny/', title: 'Ceny podstawowych produktów w supermarketach', section: 'ceny', realne: true,
+    // ItemList con las páginas de precio de cada producto (GEO: lista citable de lo que cubre la sección).
+    const lista = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Ceny podstawowych produktów w supermarketach',
+      numberOfItems: conDatos.length, itemListElement: conDatos.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: `Cena ${x.b.gen}`, url: BASE_URL + 'ceny/' + x.b.slug + '/' })) }
+    pages.push({ path: 'ceny/', title: 'Ceny podstawowych produktów w supermarketach', section: 'ceny', realne: true, head: ld(lista),
       description: `Ile kosztują podstawowe zakupy? Porównujemy ${count(conDatos.length, 'produkt', 'produkty', 'produktów')} z ${SIECI.length} ${plural(SIECI.length, 'sieci', 'sieci', 'sieci')}: ceny za kilogram, litr i sztukę.`,
       html: `<h1>Ile kosztują podstawowe zakupy w sieciach sklepów</h1>${tiraLogos(home)}
       ${KATALOG_COUNT ? `<p><a class="kt-cta" href="${home}ceny/marki-wlasne/">Marki własne: porównanie cen →</a> <a class="kt-cta" href="${home}produkty/">Katalog produktów →</a></p>` : ''}

@@ -13,8 +13,10 @@ import { PRODUKTOW_KATALOGU } from './sections-data.mjs'
 export const BASE_URL ='https://cenakoszyka.pl/'
 export const LANZADO = true
 
-// Imagen para og:image (cuadrada, 512 px: coincide con twitter:card=summary). Ruta relativa a la raíz.
+// Logotipo cuadrado (512 px) para los datos estructurados (Organization, publisher).
 export const IMAGEN_OG = 'iconos/icono-512.png'
+// Imagen para compartir por defecto (1200×630, twitter:card=summary_large_image). Generada con Edge sin interfaz a partir de los colores y fuentes de la marca.
+export const IMAGEN_COMPARTIR = 'iconos/og-cenakoszyka.png'
 export const COLOR_TEMA = '#103e35'
 export const NOMBRE = 'Cena Koszyka'
 
@@ -47,7 +49,7 @@ export function robotsMeta(path, { forzarNoindex = false } = {}) {
 export const urlAbsoluta = path => BASE_URL + encodeURI(path || '')
 
 // Etiquetas SEO del <head>. `path` es la ruta con barra final ('' = portada); null si no tiene URL propia (404).
-// ogType: 'website' (por defecto) o 'article'; image: URL absoluta de la imagen para compartir (por defecto IMAGEN_OG, cuadrada).
+// ogType: 'website' (por defecto) o 'article'; image: URL absoluta de la imagen para compartir (por defecto IMAGEN_COMPARTIR, 1200×630).
 export function metaHead({ path, title, description, home, noindex = false, ogType = 'website', image = null }) {
   const robots = robotsMeta(path, { forzarNoindex: noindex })
   const url = path == null ? null : urlAbsoluta(path)
@@ -61,11 +63,11 @@ export function metaHead({ path, title, description, home, noindex = false, ogTy
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
     url ? `<meta property="og:url" content="${esc(url)}">` : '',
-    image ? `<meta property="og:image" content="${esc(image)}">` : `<meta property="og:image" content="${esc(BASE_URL + IMAGEN_OG)}"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512">`,
-    `<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">`,
+    image ? `<meta property="og:image" content="${esc(image)}">` : `<meta property="og:image" content="${esc(BASE_URL + IMAGEN_COMPARTIR)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cena Koszyka – porównywarka cen w supermarketach">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(description)}">`,
-    `<meta name="twitter:image" content="${esc(image || BASE_URL + IMAGEN_OG)}">`,
+    `<meta name="twitter:image" content="${esc(image || BASE_URL + IMAGEN_COMPARTIR)}">`,
     `<link rel="manifest" href="${home}manifest.webmanifest">`
   ].filter(Boolean).join('')
 }
@@ -130,7 +132,8 @@ export const sitemapNoticias = (entradas) =>
 
 export const MAX_URLS_SITEMAP = 45000
 
-export function llmsTxt({ fecha, nSieci, nProductos }) {
+export function llmsTxt({ fecha, nSieci, nProductos, ceny = [], poradniki = [] }) {
+  const lista = l => l.map(([p, t]) => `- [${t}](${urlAbsoluta(p)})`).join('\n')
   return `# ${NOMBRE}
 
 > Cena Koszyka (${BASE_URL}) to darmowa porównywarka cen w supermarketach w Polsce: znajdź produkt i zobacz, w której sieci kosztuje najmniej. / Free price comparison of supermarket products in Poland.
@@ -142,10 +145,20 @@ Stan danych: ${fecha}. Katalog obejmuje ${PRODUKTOW_KATALOGU} w ${nSieci} siecia
 - [Katalog produktów](${BASE_URL}produkty/): kategorie, podkategorie i karty produktów z ceną w każdej sieci i ceną za kilogram lub litr.
 - [Ceny podstawowych produktów](${BASE_URL}ceny/): porównanie cen koszyka podstawowych produktów w sieciach.
 - [Sklepy](${BASE_URL}sklepy/): sieci, które porównujemy, promocje, obniżki i niedziele handlowe.
-- [Poradniki i aktualności](${BASE_URL}poradniki/): porady zakupowe, rankingi „gdzie taniej”, wyjaśnienia o inflacji i reduflacji; kanał RSS: ${BASE_URL}poradniki/feed.xml.
+- [Poradniki i aktualności](${BASE_URL}poradniki/): porady zakupowe i aktualności ze sklepów (godziny otwarcia, niedziele handlowe, ceny świąteczne); kanał RSS: ${BASE_URL}poradniki/feed.xml.
 - [Gazetki](${BASE_URL}gazetki/): linki do oficjalnych gazetek sieci i promocje tygodnia z katalogu.
 - [Wyszukiwarka](${BASE_URL}szukaj/): szukanie produktów po nazwie, marce, rozmiarze opakowania.
 - [Jak to działa](${BASE_URL}jak-to-dziala/): skąd biorą się ceny i jak je porównujemy.
 - [Najczęstsze pytania](${BASE_URL}pytania/)
-`
+${ceny.length ? `
+## Ceny produktów / Product prices
+
+Każda strona podaje najtańszą sieć, cenę średnią i najwyższą (za kilogram, litr lub sztukę) oraz datę cen. / Each page lists the cheapest chain, average and highest unit price, and the price date.
+
+${lista(ceny)}
+` : ''}${poradniki.length ? `
+## Poradniki i aktualności / Guides and news
+
+${lista(poradniki)}
+` : ''}`
 }
