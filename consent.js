@@ -46,8 +46,29 @@
   function mostrar(v) { if (banner) { banner.hidden = !v; hueco() } }
   window.addEventListener('resize', hueco)
 
+  // Dispositivos del equipo fuera de las estadísticas: abrir una vez la web con ?nie-licz marca este navegador
+  // y ya no carga ni GA4 ni Clarity (desde cualquier red). ?licz lo deshace. La marca vive solo en localStorage.
+  var EXCLUIR = 'cc-nie-licz', q = location.search, excluido = false
+  try {
+    if (/[?&]nie-licz\b/.test(q)) localStorage.setItem(EXCLUIR, '1')
+    else if (/[?&]licz\b/.test(q)) localStorage.removeItem(EXCLUIR)
+    excluido = localStorage.getItem(EXCLUIR) === '1'
+  } catch (e) {}
+  if (/[?&](nie-)?licz\b/.test(q)) {
+    // Aviso breve visible también en el móvil (sin consola).
+    var aviso = document.createElement('div')
+    aviso.setAttribute('role', 'status')
+    aviso.textContent = excluido ? 'Ta przeglądarka nie jest liczona w statystykach.' : 'Statystyki znowu włączone w tej przeglądarce.'
+    aviso.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#103e35;color:#faf8ef;padding:12px 18px;border-radius:4px;font:600 15px Archivo,Arial,sans-serif;max-width:90vw'
+    document.body.appendChild(aviso)
+    setTimeout(function () { aviso.remove() }, 5000)
+    try { history.replaceState(null, '', location.pathname + location.hash) } catch (e) {}
+  }
+  if (excluido) { borrar(); cargar = function () {} }
+
   var decision = leer()
-  if (decision === 'tak') cargar(); else if (decision !== 'nie') mostrar(true)
+  if (excluido) mostrar(false)
+  else if (decision === 'tak') cargar(); else if (decision !== 'nie') mostrar(true)
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-cc]')
